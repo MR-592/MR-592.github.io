@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiCut</title>
+</head>
+<body style="font-family:Arial,sans-serif;padding:20px">
+<p>Apertura scheda OptiCut…</p>
+<script>
+  // Incolla qui sotto l'indirizzo della pagina Apps Script (finisce con /exec)
+  var DESTINAZIONE = 'https://script.google.com/macros/s/AKfycbzcOoJzpH9-yn3_mm-H4LDt9ZWOYHy5XNexIEBX94814U08WAUh328jxkgKR-HYxJvWPQ/exec';
+
+  var p = '';
+  new URLSearchParams(location.search).forEach(function (valore, chiave) {
+    if (chiave.toLowerCase() === 'p') p = valore;
+  });
+  location.replace(DESTINAZIONE + '?p=' + encodeURIComponent(p.toUpperCase()));
+</script>
+</body>
+</html>
