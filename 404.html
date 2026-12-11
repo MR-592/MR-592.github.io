@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiCut</title>
+</head>
+<body style="font-family:Arial,sans-serif;padding:20px">
+<p id="msg">Apertura scheda OptiCut…</p>
+<script>
+  // Incolla qui sotto l'indirizzo della pagina Apps Script (finisce con /exec)
+  var DESTINAZIONE = 'INCOLLA_QUI_INDIRIZZO_APPS_SCRIPT';
+
+  // il QR porta a https://mr-592.github.io/P/<CODICE>; va bene anche ?p=<CODICE>
+  var p = '';
+  var m = location.pathname.match(/\/p\/(.+)$/i);
+  if (m) { try { p = decodeURIComponent(m[1]); } catch (e) { p = m[1]; } }
+  new URLSearchParams(location.search).forEach(function (valore, chiave) {
+    if (chiave.toLowerCase() === 'p') p = valore;
+  });
+  if (p) location.replace(DESTINAZIONE + '?p=' + encodeURIComponent(p.toUpperCase()));
+  else document.getElementById('msg').textContent = 'OptiCut: nell\'indirizzo manca il codice del profilo.';
+</script>
+</body>
+</html>
