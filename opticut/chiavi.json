@@ -1,0 +1,29 @@
+{
+ "app": "OptiCut",
+ "tipo": "chiavi di accesso",
+ "versione": 1,
+ "nota": "File cifrato: senza una password valida non contiene dati leggibili.",
+ "dati": {
+  "owner": "MR-592",
+  "repo": "opticut-dati",
+  "branch": "main"
+ },
+ "iter": 600000,
+ "tok": {
+  "iv": "POQhaNaaBvzwTcCG",
+  "ct": "d2VpLmgoztYgVdu5qgeP+iKg/PCaomNSGaEfTmGH3mp1f0YltEUyjHPGxAjjevKWTw1O92+rzgBLEvO4au2U2ofKyQnAYoh20YDBDSCEeDXWbQanAKDXzphLi1Xvdmz4HLVh6DNPQgkVzEvC8X/d+X00xlIKxHcqvg=="
+ },
+ "utenti": {
+  "admin": {
+   "salt": "nIBF+tCPbYMbfZD3ZuizAw==",
+   "iv": "Uw6WV2zU/B7FE+qk",
+   "ct": "UP5A2lTxpe38xs0COZOqP96tHjqPLoPJ4Ss2/Eqs/EOhfsnmOioJ/nJNaeBciJ2r"
+  }
+ },
+ "recupero": {
+  "salt": "xbk//w7XPhXPdRXbebzQvA==",
+  "iv": "w2dJTf9nrfyTCyz/",
+  "ct": "RkWAFEV8Tr+fSgwgsFnfjwwK97J+yc2TtsulAd2mrCB9I2wlLiXdqSDVX/M6Y0Rx"
+ },
+ "aggiornato": "2026-12-14T09:52:10.884Z"
+}
