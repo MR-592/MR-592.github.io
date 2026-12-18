@@ -1,0 +1,4 @@
+TeX Gyre Adventor – (c) GUST e-foundry.
+Distribuito con la GUST Font License (GFL), equivalente alla LaTeX Project Public License.
+Testo completo: https://www.gust.org.pl/projects/e-foundry/licenses
+I file .woff2 di questa cartella sono una versione ridotta ai caratteri latini, ripresa da optiLine.

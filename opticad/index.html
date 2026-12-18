@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>optiCAD – Disegni DWG e DXF</title>
+<meta name="theme-color" content="#D7141A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="nologin">
+
+<header class="banner">
+  <div class="logo">opti<span>CAD</span></div>
+  <div class="bsub">Visualizza, misura ed esporta disegni DWG · DXF</div>
+  <div class="user">
+    <span id="nomeFile" class="nfile"></span>
+    <button id="bUtente" class="ubtn" aria-haspopup="true"><span class="av" id="avatar">?</span><span id="nomeUtente"></span> ▾</button>
+    <div id="menuUtente" class="umenu" hidden>
+      <button data-act="cambiaPwd">Cambia password</button>
+      <button data-act="utenti" class="soloAdmin">Gestione utenti</button>
+      <button data-act="token" class="soloAdmin">Collega GitHub (token)</button>
+      <button data-act="esci">Esci</button>
+    </div>
+  </div>
+</header>
+
+<div class="topbar" id="topbar">
+  <button class="btn r" data-cmd="apri"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>Apri file</button>
+  <button class="btn" data-cmd="dxf"><svg viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7"/></svg>Salva DXF</button>
+  <button class="btn" data-cmd="pdf"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6"/></svg>PDF</button>
+  <button class="btn" data-cmd="png"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg>Immagine</button>
+  <button class="btn" data-cmd="stampa"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>Stampa</button>
+</div>
+
+<main>
+  <div class="tools" id="tools">
+    <button class="tool on" data-tool="sposta"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>Sposta</button>
+    <button class="tool" data-tool="tutto"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>Tutto</button>
+    <button class="tool" data-tool="distanza"><svg viewBox="0 0 24 24"><path d="M3 17h18M3 13v8M21 13v8"/><circle cx="3" cy="5" r="1.6"/><circle cx="21" cy="5" r="1.6"/><path d="M3 5h18"/></svg>Distanza</button>
+    <button class="tool" data-tool="angolo"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20L17 5M10 20a7 7 0 0 0-2-5"/></svg>Angolo</button>
+    <button class="tool" data-tool="area"><svg viewBox="0 0 24 24"><path d="M4 18L8 5l12 3-2 11z"/></svg>Area</button>
+    <button class="tool" data-tool="livelli"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Livelli</button>
+    <button class="tool" data-tool="disegna"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg>Disegna</button>
+  </div>
+
+  <div class="canvas" id="area">
+    <canvas id="cv"></canvas>
+    <div class="tip" id="tip" hidden></div>
+    <div class="vuoto" id="vuoto">
+      <svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>
+      <b>Nessun disegno aperto</b>
+      <span>Tocca «Apri file» per aprire un DWG o un DXF.<br>Trascina per spostarti, rotellina o due dita per lo zoom.</span>
+    </div>
+  </div>
+
+  <aside class="side" id="side">
+    <div><h3>Misura</h3><div class="meas"><small id="misTipo">Nessuna misura</small><b id="misVal">—</b><small id="misDett">Scegli Distanza, Angolo o Area</small></div></div>
+    <div><h3>Livelli</h3><div id="livelli"><div class="lay muto">Apri un disegno per vedere i livelli</div></div></div>
+    <div><h3>Unità</h3>
+      <select id="unita" class="lay sel"><option value="mm">Millimetri (mm)</option><option value="cm">Centimetri (cm)</option><option value="m">Metri (m)</option></select>
+    </div>
+  </aside>
+</main>
+
+<footer class="status">
+  <span>X <b id="sx">0,0</b></span><span>Y <b id="sy">0,0</b></span>
+  <span>Aggancio: <b>estremi, centri</b></span><span>Zoom <b id="sz">100 %</b></span>
+  <span class="dx" id="stato">Pronto</span>
+</footer>
+
+<!-- ACCESSO -->
+<div id="accesso" class="velo">
+  <form class="card" id="fAccesso" autocomplete="on" novalidate>
+    <div class="logo">opti<span>CAD</span></div>
+    <div id="accCorpo"></div>
+    <p class="err" id="accErr" hidden></p>
+  </form>
+</div>
+
+<!-- FINESTRE -->
+<dialog id="dlg"><form method="dialog" class="card" id="dlgForm"></form></dialog>
+
+<div id="avviso" class="avviso" hidden></div>
+
+<script src="js/auth.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

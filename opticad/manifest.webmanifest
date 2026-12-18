@@ -1,0 +1,16 @@
+{
+  "name": "optiCAD – Disegni DWG e DXF",
+  "short_name": "optiCAD",
+  "description": "Visualizza, misura ed esporta disegni DWG e DXF",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E9E9EB",
+  "theme_color": "#D7141A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
